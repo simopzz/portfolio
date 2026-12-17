@@ -21,10 +21,6 @@ const projects = defineCollection({
         private: z.boolean().default(false),
       }),
     ),
-    revisions: z.array(
-      z.object({ rev: z.string(), date: z.coerce.date().transform((d) => d.toISOString().slice(0, 10)), text: z.string() }),
-    ),
-    pending: z.string().optional(),
   }),
 });
 

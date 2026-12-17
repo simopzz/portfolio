@@ -2,21 +2,16 @@
 title: tegakko
 order: 2
 drawingTitle: Ports and adapters
-stack: TypeScript · Svelte 5 · Vite · IndexedDB · Cloudflare Workers
+stack: TypeScript · Svelte 5 · Vite · IndexedDB · Cloudflare Workers · Claude
 links:
   - label: Live app
     href: https://tegakko.pedra89.workers.dev
   - label: Repository
     href: https://github.com/simopzz/tegakko
-revisions:
-  - rev: A
-    date: 2026-09-01
-    text: First build. Deployed to Cloudflare Pages; repository private.
-  - rev: B
-    date: 2026-11-23
-    text: Refactor; repository now public.
 ---
 
-A kana handwriting-practice app. A prompt appears, you write the character on a pressure-sensitive canvas, then grade yourself; the next card leans toward your weak spots.
+A Japanese handwriting-practice app for kana and the kanji of JLPT N5 to N1. A prompt appears, you write the character from memory on a pressure-sensitive canvas, then grade it; each session leans toward your weak spots.
 
-Single user, local only, no accounts: progress lives in IndexedDB and exports as JSON. Built as ports and adapters, with the boundary enforced by lint, so the domain never imports an adapter.
+Single user, local first, no accounts: progress lives in IndexedDB and exports as JSON. Built as ports and adapters, with the boundary enforced by lint, so the domain never imports an adapter.
+
+Kana can optionally be checked online by Claude. The Cloudflare Worker that serves the app also answers the check, so the API key never reaches the browser. It accepts same-origin requests only and rate-limits each address twice: a per-minute burst limit, and a 24-hour limit kept in a Durable Object keyed by an HMAC of the IP, so no raw address is stored. When the check is unavailable, you grade yourself.

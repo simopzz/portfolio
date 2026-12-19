@@ -18,6 +18,7 @@ mise run clean
 
 - **Projects:** one Markdown file per project in `src/content/projects/`. Frontmatter holds the page order, the "built with" stack line and the links; the body is the description. A link with `private: true` renders struck through and unlinked. The revision history and pending revision in frontmatter are kept as a record but not shown.
 - **Architecture drawings:** `src/drawings/<project>.ts`, with a `wide` (desktop) and a `tall` (phone) layout in SVG user units. The page redraws them in marker.
+- **GitHub profile images:** `node scripts/profile-images.mjs` draws the banner and project sketches of the [simopzz/simopzz](https://github.com/simopzz/simopzz) README into `../simopzz/assets`, with the colours from `global.css` and the name and role from `src/site.ts`. The README text lives in that repo.
 - **Name, role, email, profile links, things to know:** `src/site.ts` (`about` is the "Things to know" list).
 
 ## Deploy (Cloudflare)

@@ -13,6 +13,7 @@
     "astro": "7.4.13"
   },
   "devDependencies": {
+    "fontkit": "3.1.1",
     "wrangler": "^4.165.0"
   }
 }
